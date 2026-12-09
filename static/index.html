@@ -3,227 +3,453 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClipKit – Free online clipping tools</title>
+<title>ClipKit — Studio &amp; Storage</title>
 <style>
-:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1b19;--mute:#6b6963;--line:#dedbd3;--acc:#d9582b;--acc-ink:#fff;--sel:rgba(217,88,43,.2);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--card:#201f1c;--ink:#f1efe9;--mute:#9a978f;--line:#34322d;--acc:#f0784a;--acc-ink:#1a0d06;--sel:rgba(240,120,74,.28);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#161513;--card:#201f1c;--ink:#f1efe9;--mute:#9a978f;--line:#34322d;--acc:#f0784a;--acc-ink:#1a0d06;--sel:rgba(240,120,74,.28);color-scheme:dark}
+:root{
+  --bg:#0b0c10;
+  --panel:#12141c;
+  --card:#171923;
+  --card-2:#1d202d;
+  --ink:#f3f4f6;
+  --mute:#9ca3af;
+  --dim:#6b7280;
+  --line:#262938;
+  --line-2:#34384c;
+  --acc:#8b5cf6;
+  --acc-h:#7c3aed;
+  --acc-soft:rgba(139,92,246,.16);
+  --acc-ink:#ffffff;
+  --ok:#22c55e;
+  --err:#ef4444;
+  --warn:#f59e0b;
+  --r:12px;
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{background-image:radial-gradient(900px 320px at 50% -120px,var(--sel),transparent)}
-input[type=url]{flex:1;min-width:200px;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px}
-a.dl{display:inline-block;background:var(--acc);color:var(--acc-ink);padding:9px 14px;border-radius:10px;text-decoration:none;font-weight:600}
-.notice{background:var(--sel);border-radius:10px;padding:10px 12px;font-size:.92rem;color:var(--ink)}
 [hidden]{display:none!important}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px}
-header{padding:28px 0 8px}
-.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
-.logo span{color:var(--acc)}
-h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:14px 0 8px;letter-spacing:-.02em}
-.lead{color:var(--mute);margin:0 0 18px;max-width:560px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
-nav a{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-nav a[aria-current=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* Shell */
+.app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 6px 20px rgba(139,92,246,.32);flex-shrink:0}
+.brand-name{font-weight:750;font-size:1.05rem;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.brand-tag{font-size:.68rem;font-weight:600;color:#c4b5fd;background:var(--acc-soft);border:1px solid rgba(139,92,246,.3);padding:1px 7px;border-radius:999px}
+
+.nav-grp{display:flex;flex-direction:column;gap:4px}
+.nav-lbl{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);padding:4px 10px 2px}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:500;border:1px solid transparent;transition:all .15s ease}
+nav a svg{width:17px;height:17px;flex-shrink:0;opacity:.85}
+nav a:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+nav a[aria-current="true"]{background:var(--acc-soft);color:#ede9fe;border-color:rgba(139,92,246,.32);font-weight:600}
+nav a[aria-current="true"] svg{color:#a78bfa;opacity:1}
+.nav-pill{margin-left:auto;font-size:.72rem;font-weight:600;background:var(--card-2);color:var(--mute);border:1px solid var(--line);padding:1px 7px;border-radius:999px}
+nav a[aria-current="true"] .nav-pill{background:rgba(139,92,246,.28);color:#ede9fe;border-color:transparent}
+
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:border-color .15s}
+.meter:hover{border-color:var(--line-2)}
+.meter-top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:600}
+.meter-sub{font-size:.73rem;color:var(--mute)}
+.mbar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#a78bfa);border-radius:999px;transition:width .25s ease}
+.srv{display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:.78rem;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex-shrink:0}
+.dot.ok{background:var(--ok);box-shadow:0 0 0 3px rgba(34,197,94,.16)}
+.dot.err{background:var(--err);box-shadow:0 0 0 3px rgba(239,68,68,.16)}
+
+/* Main */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 28px;border-bottom:1px solid var(--line);background:rgba(11,12,16,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+.top-l{display:flex;align-items:center;gap:12px;min-width:0}
+.menu-btn{display:none;padding:8px 10px;border-radius:9px}
+.top-title{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin:0}
+.top-sub{font-size:.82rem;color:var(--mute);margin:1px 0 0}
+.top-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+.content{padding:24px 28px 40px;max-width:1160px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* Cards & Controls */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
 .tool[hidden]{display:none}
-.tool h2{margin:0;font-size:1.15rem}
-.tool p.d{margin:0;color:var(--mute);font-size:.93rem}
-.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:34px 14px;text-align:center;cursor:pointer;color:var(--mute)}
-.drop.over,.drop:hover{border-color:var(--acc);color:var(--ink)}
-.drop b{color:var(--ink)}
+.tool h2{margin:0;font-size:1.08rem;font-weight:650;letter-spacing:-.01em}
+.tool p.d{margin:0;color:var(--mute);font-size:.88rem}
+.notice{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:11px 14px;font-size:.86rem;color:#fde68a}
+
+input[type=url],input[type=search],input[type=text],select,button{font:inherit;color:var(--ink)}
+input[type=url],input[type=search]{flex:1;min-width:200px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+input[type=url]:focus,input[type=search]:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+button,select{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card-2);padding:9px 14px;font-weight:500;transition:border-color .15s,background .15s}
+button:hover,select:hover{border-color:var(--line-2)}
+button.p,a.dl{background:var(--acc);color:var(--acc-ink);border:1px solid var(--acc);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:10px;cursor:pointer;transition:background .15s}
+button.p:hover,a.dl:hover{background:var(--acc-h);border-color:var(--acc-h)}
+button.ghost{background:transparent;border-color:var(--line)}
+button.ghost:hover{background:rgba(255,255,255,.04)}
+button.danger:hover{border-color:rgba(239,68,68,.55);color:#fca5a5;background:rgba(239,68,68,.1)}
+button:disabled{opacity:.48;cursor:not-allowed}
+
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prog{height:8px;border-radius:999px;background:var(--line);overflow:hidden;display:none}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#a78bfa);transition:width .25s ease}
+.msg{color:var(--mute);font-size:.87rem;min-height:1.25em}
+
+/* Dropzone */
+.drop{display:block;border:1.5px dashed var(--line-2);background:rgba(255,255,255,.015);border-radius:12px;padding:42px 16px;text-align:center;cursor:pointer;color:var(--mute);transition:border-color .15s,background .15s}
+.drop.over,.drop:hover{border-color:var(--acc);background:var(--acc-soft);color:var(--ink)}
+.drop b{color:var(--ink);font-size:.96rem}
 input[type=file]{display:none}
-video{width:100%;max-height:48vh;background:#000;border-radius:10px;display:block}
+
+/* Media & Timeline */
+video{width:100%;max-height:50vh;background:#000;border-radius:10px;display:block;border:1px solid var(--line)}
 video.audio{height:54px}
-.track{position:relative;height:44px;margin:10px 6px 2px}
+.track{position:relative;height:44px;margin:8px 6px 2px}
 .bar{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--line)}
 .sel{position:absolute;top:19px;height:6px;background:var(--acc);border-radius:3px}
-.head{position:absolute;top:8px;width:2px;height:28px;background:var(--ink);pointer-events:none}
+.head{position:absolute;top:8px;width:2px;height:28px;background:#fff;pointer-events:none}
 .track input[type=range]{position:absolute;left:-6px;width:calc(100% + 12px);top:0;height:44px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
 .track input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:34px;border-radius:6px;background:var(--acc);border:2px solid var(--card);cursor:ew-resize}
 .track input[type=range]::-moz-range-thumb{pointer-events:auto;width:14px;height:30px;border-radius:6px;background:var(--acc);border:2px solid var(--card);cursor:ew-resize}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.t{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.t label{display:block;font-size:.7rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-.t input,.t .v{width:100%;border:0;background:none;color:var(--ink);font:600 1.02rem ui-monospace,Menlo,Consolas,monospace;padding:0;outline:0}
-button,select{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px}
-button:hover{border-color:var(--acc)}
-button.p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
-button:disabled{opacity:.5;cursor:not-allowed}
-.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:none}
-.prog i{display:block;height:100%;width:0;background:var(--acc)}
-.msg{color:var(--mute);font-size:.92rem;min-height:1.3em}
-canvas{width:100%;border-radius:10px;touch-action:none;cursor:crosshair;background:var(--bg);display:block}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.t{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.t label{display:block;font-size:.68rem;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.t input,.t .v{width:100%;border:0;background:none;color:var(--ink);font:600 1rem ui-monospace,Menlo,Consolas,monospace;padding:0;outline:0}
+canvas{width:100%;border-radius:10px;touch-action:none;cursor:crosshair;background:var(--bg);display:block;border:1px solid var(--line)}
 .cwrap{display:none;flex-direction:column;gap:12px}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:26px 0 8px}
-.feat div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);font-size:.93rem}
-.feat b{display:block;margin-bottom:2px}
-footer{color:var(--mute);font-size:.85rem;padding:20px 0 36px}
-.rec{color:#d33;font-weight:700;font-family:ui-monospace,monospace}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.rec{color:var(--err);font-weight:700;font-family:ui-monospace,monospace}
+
+/* Auto Clips Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .cc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
-.cc video{width:100%;height:240px;object-fit:contain;background:#000;border-radius:0;max-height:none}
-.cc .b{padding:10px 12px;display:flex;flex-direction:column;gap:6px}
-.cc .ct{font-weight:600;line-height:1.3}
-.cc .cm{color:var(--mute);font-size:.82rem}
-.badge{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700}
+.cc video{width:100%;height:240px;object-fit:contain;background:#000;border-radius:0;border:0;max-height:none}
+.cc .b{padding:12px;display:flex;flex-direction:column;gap:8px}
+.cc .ct{font-weight:600;line-height:1.35}
+.cc .cm{color:var(--mute);font-size:.8rem;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;background:var(--acc-soft);color:#c4b5fd;border:1px solid rgba(139,92,246,.32);border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:600}
+
+/* Storage View (Choppity /storage style) */
+.st-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.st-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat .k{font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.stat .v{font-size:1.25rem;font-weight:700;margin-top:2px;letter-spacing:-.02em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:.82rem;font-weight:600;cursor:pointer}
+.tab:hover{color:var(--ink);border-color:var(--line-2)}
+.tab.on{background:var(--acc-soft);border-color:rgba(139,92,246,.35);color:#ede9fe}
+
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.scard:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.sthumb{position:relative;aspect-ratio:16/9;background:#07080b;display:grid;place-items:center;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
+.sthumb img,.sthumb video{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;max-height:none}
+.sthumb .play{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(11,12,16,.72);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;color:#fff;opacity:.85;transition:transform .15s,background .15s}
+.sthumb:hover .play{transform:scale(1.08);background:var(--acc)}
+.stag{position:absolute;top:8px;left:8px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:rgba(11,12,16,.78);border:1px solid rgba(255,255,255,.12);color:#e5e7eb}
+.stag.clip{color:#c4b5fd;border-color:rgba(139,92,246,.45)}
+.stag.video{color:#93c5fd;border-color:rgba(59,130,246,.45)}
+.stag.audio{color:#6ee7b7;border-color:rgba(16,185,129,.45)}
+.sext{position:absolute;bottom:8px;right:8px;font-size:.68rem;font-weight:600;padding:2px 6px;border-radius:5px;background:rgba(11,12,16,.78);color:var(--mute)}
+.sbody{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.stitle{font-weight:600;font-size:.92rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.smeta{font-size:.76rem;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.sacts{display:flex;gap:6px;margin-top:auto;padding-top:4px}
+.sacts button,.sacts a{padding:6px 10px;font-size:.78rem;border-radius:8px;flex:1;text-align:center;text-decoration:none}
+.sacts .iconbtn{flex:0 0 auto;padding:6px 9px}
+
+.empty{border:1px dashed var(--line-2);border-radius:14px;padding:48px 20px;text-align:center;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,.01)}
+.empty h3{margin:0;color:var(--ink);font-size:1rem}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px;z-index:50}
+.mbox{background:var(--card);border:1px solid var(--line-2);border-radius:14px;max-width:820px;width:100%;overflow:hidden;display:flex;flex-direction:column}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mhead b{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mbody{padding:14px;background:#000}
+.mbody video{max-height:70vh;border:0}
+
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:25}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:fixed;left:0;top:0;bottom:0;width:252px;z-index:30;transform:translateX(-105%);transition:transform .2s ease}
+  .side.open{transform:translateX(0)}
+  .backdrop.open{display:block}
+  .menu-btn{display:inline-flex}
+  .topbar{padding:14px 16px}
+  .content{padding:16px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="logo">Clip<span>Kit</span> ✂️</div>
-  <h1>Turn any video link into ready-to-post clips.</h1>
-  <p class="lead">Paste a link and get ready-to-post clips automatically. Or trim files, crop images and record your screen—free, no watermark.</p>
-  <nav id="nav">
-    <a href="#auto">✨ Auto clips</a>
-    <a href="#link">🔗 From link</a>
-    <a href="#video">🎬 Video &amp; audio</a>
-    <a href="#image">🖼️ Image crop</a>
-    <a href="#screen">🖥️ Screen clip</a>
-  </nav>
-</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="app">
+  <aside class="side" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✂</div>
+      <div>
+        <div class="brand-name">ClipKit <span class="brand-tag">Local</span></div>
+      </div>
+    </div>
 
-<main>
-<!-- AUTO -->
-<section class="tool card" id="t-auto">
-  <h2>✨ Auto clips</h2>
-  <p class="d">Paste a video link. ClipKit finds the strongest moments and cuts ready-to-post clips for you. Use only videos you own or have permission to use.</p>
-  <div class="notice" id="anote" hidden>⚠️ Auto clips need the ClipKit server (it downloads the video and cuts it with ffmpeg). Run the project on your computer—see the README—then open <b>http://127.0.0.1:5000</b>. The Video, Image and Screen tabs work without it.</div>
-  <div class="row"><input id="aurl" type="url" placeholder="https://… paste a video link" autocomplete="off"></div>
-  <div class="row">
-    <select id="acount" aria-label="Number of clips"><option value="3">3 clips</option><option value="5" selected>5 clips</option><option value="8">8 clips</option></select>
-    <select id="alen" aria-label="Clip length"><option value="15">~15 s</option><option value="30" selected>~30 s</option><option value="45">~45 s</option><option value="60">~60 s</option><option value="90">~90 s</option></select>
-    <select id="afmt" aria-label="Shape"><option value="h">Original (16:9)</option><option value="v">Vertical 9:16 (Shorts/Reels)</option></select>
-    <button id="agen" class="p" disabled>✨ Generate clips</button>
+    <div class="nav-grp">
+      <div class="nav-lbl">Workspace</div>
+      <nav id="nav">
+        <a href="#auto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
+          <span>Auto Clips</span>
+        </a>
+        <a href="#storage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Storage</span>
+          <span class="nav-pill" id="st-count">0</span>
+        </a>
+        <a href="#link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Link Clipper</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="nav-grp">
+      <div class="nav-lbl">Browser Tools</div>
+      <nav id="nav2">
+        <a href="#video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+          <span>Video &amp; Audio</span>
+        </a>
+        <a href="#image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Image Crop</span>
+        </a>
+        <a href="#screen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Screen Clip</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="side-foot">
+      <div class="meter" id="sb-meter" title="Open Storage">
+        <div class="meter-top"><span>Storage</span><span id="sb-pct">0%</span></div>
+        <div class="mbar"><i id="sb-bar"></i></div>
+        <div class="meter-sub" id="sb-used">0 MB used · auto-clears in 1h</div>
+      </div>
+      <div class="srv"><span class="dot" id="srv-dot"></span><span id="srv-text">Checking server…</span></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="top-l">
+        <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+        <div>
+          <h1 class="top-title" id="top-title">Auto Clips</h1>
+          <p class="top-sub" id="top-sub">Paste any video link to extract ready-to-post highlights.</p>
+        </div>
+      </div>
+      <div class="top-r">
+        <button class="ghost" id="top-storage-btn" onclick="location.hash='#storage'">Storage</button>
+        <button class="p" id="top-new-btn" onclick="location.hash='#auto'">+ New Clips</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- AUTO CLIPS -->
+      <section class="tool card" id="t-auto">
+        <h2>Generate short clips from a link</h2>
+        <p class="d">ClipKit downloads the video, finds energetic moments (or AI transcript highlights if configured), and exports ready-to-post clips. Only use videos you own or have permission to clip.</p>
+        <div class="notice" id="anote" hidden>⚠️ Auto clips require the ClipKit server running on your computer. Open <b>http://127.0.0.1:5000</b>. Browser-only tools (Video, Image, Screen) work offline.</div>
+        <div class="row">
+          <input id="aurl" type="url" placeholder="https://youtube.com/watch?v=… paste a video link" autocomplete="off">
+        </div>
+        <div class="row">
+          <select id="acount" aria-label="Number of clips"><option value="3">3 clips</option><option value="5" selected>5 clips</option><option value="8">8 clips</option></select>
+          <select id="alen" aria-label="Clip length"><option value="15">~15 s</option><option value="30" selected>~30 s</option><option value="45">~45 s</option><option value="60">~60 s</option><option value="90">~90 s</option></select>
+          <select id="afmt" aria-label="Shape"><option value="h">Original (16:9)</option><option value="v">Vertical 9:16 (Shorts/Reels)</option></select>
+          <button id="agen" class="p" disabled>✨ Generate clips</button>
+        </div>
+        <div class="prog" id="aprog"><i></i></div>
+        <div class="msg" id="amsg"></div>
+        <div class="grid" id="agrid"></div>
+        <div class="row"><a id="azip" class="dl" hidden>⬇ Download all (.zip)</a></div>
+      </section>
+
+      <!-- STORAGE (Choppity /storage style) -->
+      <section class="tool" id="t-storage" hidden style="display:flex;flex-direction:column;gap:16px">
+        <div class="st-stats">
+          <div class="stat"><div class="k">Total Used</div><div class="v" id="st-total">0 MB</div></div>
+          <div class="stat"><div class="k">Source Videos</div><div class="v" id="st-vids">0</div></div>
+          <div class="stat"><div class="k">Generated Clips</div><div class="v" id="st-clips">0</div></div>
+          <div class="stat"><div class="k">Retention</div><div class="v">1 hour</div></div>
+        </div>
+
+        <div class="card">
+          <div class="st-head">
+            <div class="tabs" id="st-tabs">
+              <button class="tab on" data-kind="all">All</button>
+              <button class="tab" data-kind="clip">Clips</button>
+              <button class="tab" data-kind="video">Videos</button>
+              <button class="tab" data-kind="audio">Audio</button>
+            </div>
+            <div class="row" style="flex:1;justify-content:flex-end">
+              <input id="st-q" type="search" placeholder="Search files…" style="max-width:260px">
+              <select id="st-sort" aria-label="Sort files">
+                <option value="newest">Newest</option>
+                <option value="largest">Largest</option>
+                <option value="name">Title</option>
+              </select>
+              <button id="st-ref" class="ghost">↻ Refresh</button>
+            </div>
+          </div>
+          <div class="msg" id="st-msg"></div>
+          <div class="sgrid" id="st-grid"></div>
+          <div class="empty" id="st-empty" hidden>
+            <h3>Your storage is empty</h3>
+            <p class="d">Videos you load and clips you generate will appear here for 1 hour so you can preview, re-clip, or download them anytime.</p>
+            <div class="row">
+              <button class="p" onclick="location.hash='#auto'">✨ Generate Auto Clips</button>
+              <button class="ghost" onclick="location.hash='#link'">🔗 Open Link Clipper</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LINK CLIPPER -->
+      <section class="tool card" id="t-link" hidden>
+        <h2>Clip from a link</h2>
+        <p class="d">Paste a video link, set start and end points on the timeline, and export MP4 or MP3.</p>
+        <div class="notice" id="lnote" hidden>⚠️ This tool requires the ClipKit server running on your computer. Open <b>http://127.0.0.1:5000</b>.</div>
+        <div class="row">
+          <input id="lurl" type="url" placeholder="https://… paste a video link" autocomplete="off">
+          <button id="lload" class="p">Load video</button>
+        </div>
+        <div class="msg" id="lmsg"></div>
+        <div id="led" class="cwrap">
+          <div id="ltitle" style="font-weight:600"></div>
+          <video id="lv" controls playsinline></video>
+          <div class="track">
+            <div class="bar"></div><div class="sel" id="lsel"></div><div class="head" id="lhead"></div>
+            <input type="range" id="lrs" min="0" max="1" step="0.01" value="0" aria-label="Clip start">
+            <input type="range" id="lre" min="0" max="1" step="0.01" value="1" aria-label="Clip end">
+          </div>
+          <div class="times">
+            <div class="t"><label for="lts">Start</label><input id="lts" value="0:00.00"></div>
+            <div class="t"><label for="lte">End</label><input id="lte" value="0:00.00"></div>
+            <div class="t"><label>Length</label><div class="v" id="ltl">0:00.00</div></div>
+          </div>
+          <div class="row">
+            <button id="lsetS">[ Set start here</button>
+            <button id="lsetE">Set end here ]</button>
+            <button id="lprev">▶ Preview</button>
+          </div>
+          <div class="row">
+            <select id="lmode" aria-label="Output">
+              <option value="fast">MP4 – fast (no re-encode)</option>
+              <option value="precise">MP4 – precise cut</option>
+              <option value="mp3">MP3 – audio only</option>
+            </select>
+            <button id="lclip" class="p">Create clip</button>
+            <a id="ldl" class="dl" hidden>Download clip</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIDEO / AUDIO -->
+      <section class="tool card" id="t-video" hidden>
+        <h2>Video &amp; audio clipper</h2>
+        <p class="d">Trim a local file directly in your browser and export as .webm.</p>
+        <label class="drop" id="vdrop" for="vfile"><b>Choose a video or audio file</b> or drop it here<br><small>MP4, WebM, MOV, MP3, WAV, M4A…</small></label>
+        <input id="vfile" type="file" accept="video/*,audio/*">
+        <div id="ved" class="cwrap">
+          <video id="v" controls playsinline></video>
+          <div class="track">
+            <div class="bar"></div><div class="sel" id="vsel"></div><div class="head" id="vhead"></div>
+            <input type="range" id="rs" min="0" max="1" step="0.01" value="0" aria-label="Clip start">
+            <input type="range" id="re" min="0" max="1" step="0.01" value="1" aria-label="Clip end">
+          </div>
+          <div class="times">
+            <div class="t"><label for="ts">Start</label><input id="ts" value="0:00.00"></div>
+            <div class="t"><label for="te">End</label><input id="te" value="0:00.00"></div>
+            <div class="t"><label>Length</label><div class="v" id="tl">0:00.00</div></div>
+          </div>
+          <div class="row">
+            <button id="setS">[ Set start here</button>
+            <button id="setE">Set end here ]</button>
+            <button id="prev">▶ Preview</button>
+            <button id="exp" class="p">Export clip</button>
+            <button id="vother" class="ghost">New file</button>
+          </div>
+          <div class="prog" id="vprog"><i></i></div>
+          <div class="msg" id="vmsg"></div>
+          <video id="rv" controls playsinline style="display:none"></video>
+        </div>
+        <p class="d">Shortcuts: <b>[</b> start · <b>]</b> end · <b>←/→</b> seek 1 s. Export records in real time, so keep the tab open.</p>
+      </section>
+
+      <!-- IMAGE -->
+      <section class="tool card" id="t-image" hidden>
+        <h2>Image cropper</h2>
+        <p class="d">Drag on the image to select an area. Drag inside the selection to move it.</p>
+        <label class="drop" id="idrop" for="ifile"><b>Choose an image</b> or drop it here<br><small>PNG, JPG, WebP, GIF…</small></label>
+        <input id="ifile" type="file" accept="image/*">
+        <div id="ied" class="cwrap">
+          <canvas id="cv"></canvas>
+          <div class="row">
+            <select id="ratio" aria-label="Aspect ratio">
+              <option value="0">Free</option><option value="1">1:1</option><option value="1.7778">16:9</option>
+              <option value="1.3333">4:3</option><option value="0.5625">9:16</option>
+            </select>
+            <select id="fmt" aria-label="Format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+            <button id="icrop" class="p">Crop &amp; save</button>
+            <button id="iother" class="ghost">New image</button>
+            <span class="msg" id="isize"></span>
+          </div>
+          <div class="msg" id="imsg"></div>
+        </div>
+      </section>
+
+      <!-- SCREEN -->
+      <section class="tool card" id="t-screen" hidden>
+        <h2>Screen clip</h2>
+        <p class="d">Record a window, tab or your whole screen, then save the clip as .webm.</p>
+        <div class="row">
+          <button id="sstart" class="p">● Start recording</button>
+          <button id="sstop" disabled>■ Stop</button>
+          <label class="row" style="gap:6px"><input type="checkbox" id="saud" checked> Include audio</label>
+          <span class="rec" id="stime"></span>
+        </div>
+        <div class="msg" id="smsg"></div>
+        <video id="sv" controls playsinline style="display:none"></video>
+        <div class="row"><button id="ssave" style="display:none" class="p">Save clip</button></div>
+      </section>
+    </div>
   </div>
-  <div class="prog" id="aprog"><i></i></div>
-  <div class="msg" id="amsg"></div>
-  <div class="grid" id="agrid"></div>
-  <div class="row"><a id="azip" class="dl" hidden>⬇ Download all (.zip)</a></div>
-</section>
-
-<!-- LINK -->
-<section class="tool card" id="t-link" hidden>
-  <h2>Clip from a link</h2>
-  <p class="d">Paste a video link, pick the section, and download it as MP4 or MP3. Use only videos you own or have permission to use.</p>
-  <div class="notice" id="lnote" hidden>⚠️ This tool needs the ClipKit server (it fetches the video and cuts it with ffmpeg). Run the project on your computer—see the README—then open <b>http://127.0.0.1:5000</b>. The other tabs work without it.</div>
-  <div class="row"><input id="lurl" type="url" placeholder="https://… paste a video link" autocomplete="off"><button id="lload" class="p">Load video</button></div>
-  <div class="msg" id="lmsg"></div>
-  <div id="led" class="cwrap">
-    <div id="ltitle" style="font-weight:600"></div>
-    <video id="lv" controls playsinline></video>
-    <div class="track">
-      <div class="bar"></div><div class="sel" id="lsel"></div><div class="head" id="lhead"></div>
-      <input type="range" id="lrs" min="0" max="1" step="0.01" value="0" aria-label="Clip start">
-      <input type="range" id="lre" min="0" max="1" step="0.01" value="1" aria-label="Clip end">
-    </div>
-    <div class="times">
-      <div class="t"><label for="lts">Start</label><input id="lts" value="0:00.00"></div>
-      <div class="t"><label for="lte">End</label><input id="lte" value="0:00.00"></div>
-      <div class="t"><label>Length</label><div class="v" id="ltl">0:00.00</div></div>
-    </div>
-    <div class="row">
-      <button id="lsetS">[ Set start here</button>
-      <button id="lsetE">Set end here ]</button>
-      <button id="lprev">▶ Preview</button>
-    </div>
-    <div class="row">
-      <select id="lmode" aria-label="Output">
-        <option value="fast">MP4 – fast (no re-encode)</option>
-        <option value="precise">MP4 – precise cut</option>
-        <option value="mp3">MP3 – audio only</option>
-      </select>
-      <button id="lclip" class="p">Create clip</button>
-      <a id="ldl" class="dl" hidden>Download clip</a>
-    </div>
-  </div>
-</section>
-
-<!-- VIDEO / AUDIO -->
-<section class="tool card" id="t-video" hidden>
-  <h2>Video &amp; audio clipper</h2>
-  <p class="d">Pick a start and end, preview, and export just that section as .webm.</p>
-  <label class="drop" id="vdrop" for="vfile"><b>Choose a video or audio file</b> or drop it here<br><small>MP4, WebM, MOV, MP3, WAV, M4A…</small></label>
-  <input id="vfile" type="file" accept="video/*,audio/*">
-  <div id="ved" class="cwrap">
-    <video id="v" controls playsinline></video>
-    <div class="track">
-      <div class="bar"></div><div class="sel" id="vsel"></div><div class="head" id="vhead"></div>
-      <input type="range" id="rs" min="0" max="1" step="0.01" value="0" aria-label="Clip start">
-      <input type="range" id="re" min="0" max="1" step="0.01" value="1" aria-label="Clip end">
-    </div>
-    <div class="times">
-      <div class="t"><label for="ts">Start</label><input id="ts" value="0:00.00"></div>
-      <div class="t"><label for="te">End</label><input id="te" value="0:00.00"></div>
-      <div class="t"><label>Length</label><div class="v" id="tl">0:00.00</div></div>
-    </div>
-    <div class="row">
-      <button id="setS">[ Set start here</button>
-      <button id="setE">Set end here ]</button>
-      <button id="prev">▶ Preview</button>
-      <button id="exp" class="p">Export clip</button>
-      <button id="vother">New file</button>
-    </div>
-    <div class="prog" id="vprog"><i></i></div>
-    <div class="msg" id="vmsg"></div>
-    <video id="rv" controls playsinline style="display:none"></video>
-  </div>
-  <p class="d">Shortcuts: <b>[</b> start · <b>]</b> end · <b>←/→</b> seek 1 s. Export records in real time, so keep the tab open.</p>
-</section>
-
-<!-- IMAGE -->
-<section class="tool card" id="t-image" hidden>
-  <h2>Image cropper</h2>
-  <p class="d">Drag on the image to select an area. Drag inside the selection to move it.</p>
-  <label class="drop" id="idrop" for="ifile"><b>Choose an image</b> or drop it here<br><small>PNG, JPG, WebP, GIF…</small></label>
-  <input id="ifile" type="file" accept="image/*">
-  <div id="ied" class="cwrap">
-    <canvas id="cv"></canvas>
-    <div class="row">
-      <select id="ratio" aria-label="Aspect ratio">
-        <option value="0">Free</option><option value="1">1:1</option><option value="1.7778">16:9</option>
-        <option value="1.3333">4:3</option><option value="0.5625">9:16</option>
-      </select>
-      <select id="fmt" aria-label="Format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
-      <button id="icrop" class="p">Crop &amp; save</button>
-      <button id="iother">New image</button>
-      <span class="msg" id="isize"></span>
-    </div>
-    <div class="msg" id="imsg"></div>
-  </div>
-</section>
-
-<!-- SCREEN -->
-<section class="tool card" id="t-screen" hidden>
-  <h2>Screen clip</h2>
-  <p class="d">Record a window, tab or your whole screen, then save the clip as .webm.</p>
-  <div class="row">
-    <button id="sstart" class="p">● Start recording</button>
-    <button id="sstop" disabled>■ Stop</button>
-    <label class="row" style="gap:6px"><input type="checkbox" id="saud" checked> Include audio</label>
-    <span class="rec" id="stime"></span>
-  </div>
-  <div class="msg" id="smsg"></div>
-  <video id="sv" controls playsinline style="display:none"></video>
-  <div class="row"><button id="ssave" style="display:none" class="p">Save clip</button></div>
-</section>
-</main>
-
-<div class="feat">
-  <div><b>🔒 Private</b>Runs on your own computer. Nothing goes to a third-party clipping service.</div>
-  <div><b>⚡ Automatic</b>Finds the loudest, most energetic moments and cuts them for you.</div>
-  <div><b>🆓 Free</b>No sign-up, no watermark, no limits.</div>
 </div>
-<footer>ClipKit · Auto and link clipping run on your own server (ffmpeg). File, image and screen tools run fully in your browser. Only clip content you have rights to.</footer>
+
+<!-- Preview Modal -->
+<div class="modal" id="modal" hidden>
+  <div class="mbox">
+    <div class="mhead">
+      <b id="m-title">Preview</b>
+      <div class="row">
+        <a id="m-dl" class="dl" download style="padding:6px 12px;font-size:.82rem">Download</a>
+        <button id="m-close" class="ghost" style="padding:6px 10px">✕</button>
+      </div>
+    </div>
+    <div class="mbody">
+      <video id="m-vid" controls playsinline></video>
+    </div>
+  </div>
 </div>
 
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 function fmt(t){t=Math.max(0,t||0);var m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(2)}
+function fmtMB(b){return b>=1073741824?(b/1073741824).toFixed(2)+' GB':(b/1048576).toFixed(1)+' MB'}
+function fmtAge(sec){if(sec<=0)return 'Expiring soon';var m=Math.ceil(sec/60);return m>=60?Math.floor(m/60)+'h '+m%60+'m left':m+'m left'}
 function parse(s){var p=String(s).trim().split(':').map(Number);return p.some(isNaN)?NaN:p.reduce(function(a,b){return a*60+b},0)}
 async function saveBlob(blob,name,say){
   var dl=null;
@@ -239,15 +465,146 @@ function dropzone(d,cb){
   ['dragleave','drop'].forEach(function(n){d.addEventListener(n,function(e){e.preventDefault();d.classList.remove('over')})});
   d.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files[0];if(f)cb(f)});
 }
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+/* ---------- sidebar mobile drawer ---------- */
+function closeDrawer(){$('sidebar').classList.remove('open');$('backdrop').classList.remove('open')}
+$('menu-btn').onclick=function(){$('sidebar').classList.toggle('open');$('backdrop').classList.toggle('open')};
+$('backdrop').onclick=closeDrawer;
+$('sb-meter').onclick=function(){location.hash='#storage'};
 
 /* ---------- routing ---------- */
-var tools=['auto','link','video','image','screen'];
+var meta={
+  auto:['Auto Clips','Paste a video link to generate ready-to-post highlights.'],
+  storage:['Storage','Browse, preview, re-clip, and manage your stored videos and clips.'],
+  link:['Link Clipper','Load a video from a URL and trim exact sections to MP4 or MP3.'],
+  video:['Video & Audio','Trim local media files right in your browser.'],
+  image:['Image Crop','Crop images with aspect-ratio presets and rule-of-thirds guides.'],
+  screen:['Screen Clip','Record a tab, window, or screen and save as .webm.']
+};
+var tools=Object.keys(meta);
 function route(){
-  var h=(location.hash||'#auto').slice(1);if(tools.indexOf(h)<0)h='video';
+  var h=(location.hash||'#auto').slice(1);if(tools.indexOf(h)<0)h='auto';
   tools.forEach(function(t){$('t-'+t).hidden=(t!==h)});
-  [].forEach.call($('nav').children,function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+h)});
+  document.querySelectorAll('#nav a,#nav2 a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+h)});
+  $('top-title').textContent=meta[h][0];
+  $('top-sub').textContent=meta[h][1];
+  closeDrawer();
+  if(h==='storage')loadStorage();
 }
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',route);
+
+/* ---------- storage ---------- */
+var stItems=[],stKind='all';
+async function loadStorage(){
+  $('st-msg').textContent='';
+  try{
+    var r=await fetch('/api/storage');
+    if(!r.ok)throw new Error('Server unavailable.');
+    var d=await r.json();
+    stItems=d.items||[];
+    var total=d.total_bytes||0,lim=d.limit_bytes||2147483648;
+    var pct=Math.min(100,Math.round(total/lim*100));
+    $('sb-pct').textContent=pct+'%';
+    $('sb-bar').style.width=pct+'%';
+    $('sb-used').textContent=fmtMB(total)+' of '+fmtMB(lim)+' · '+stItems.length+' file'+(stItems.length===1?'':'s');
+    $('st-count').textContent=stItems.length;
+    $('st-total').textContent=fmtMB(total);
+    $('st-vids').textContent=stItems.filter(function(x){return x.kind==='video'}).length;
+    $('st-clips').textContent=stItems.filter(function(x){return x.kind!=='video'}).length;
+    renderStorage();
+  }catch(e){
+    $('st-msg').textContent='Start the ClipKit server to view stored videos and clips.';
+    $('st-grid').textContent='';
+    $('st-empty').hidden=false;
+  }
+}
+function renderStorage(){
+  var q=$('st-q').value.trim().toLowerCase();
+  var sort=$('st-sort').value;
+  var list=stItems.filter(function(x){
+    if(stKind!=='all'&&x.kind!==stKind)return false;
+    if(q&&(x.title+' '+x.name).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  if(sort==='largest')list.sort(function(a,b){return b.size-a.size});
+  else if(sort==='name')list.sort(function(a,b){return a.title.localeCompare(b.title)});
+  else list.sort(function(a,b){return b.mtime-a.mtime});
+
+  var g=$('st-grid');g.textContent='';
+  $('st-empty').hidden=list.length>0;
+  list.forEach(function(item){
+    var card=mk('div','scard');
+    var th=mk('div','sthumb');
+    if(item.kind==='audio'){
+      th.appendChild(mk('div','','🎵 Audio Clip')).style.color='#a7f3d0';
+    }else if(item.thumb){
+      var im=document.createElement('img');im.src=item.thumb;im.alt=item.title;th.appendChild(im);
+    }else{
+      var vd=document.createElement('video');vd.src=item.preview_url;vd.preload='metadata';vd.muted=true;th.appendChild(vd);
+    }
+    var play=mk('div','play','▶');th.appendChild(play);
+    th.appendChild(mk('span','stag '+item.kind,item.kind));
+    th.appendChild(mk('span','sext',item.ext.toUpperCase()));
+    th.onclick=function(){openModal(item)};
+
+    var body=mk('div','sbody');
+    body.appendChild(mk('div','stitle',item.title));
+    var mt=mk('div','smeta');
+    mt.appendChild(mk('span','',fmtMB(item.size)+(item.duration?' · '+Math.round(item.duration)+'s':'')));
+    mt.appendChild(mk('span','',fmtAge(item.expires_in)));
+    body.appendChild(mt);
+
+    var acts=mk('div','sacts');
+    var prevBtn=mk('button','ghost','Preview');prevBtn.onclick=function(){openModal(item)};
+    acts.appendChild(prevBtn);
+    if(item.kind==='video'&&item.id){
+      var clipBtn=mk('button','ghost','Clip');
+      clipBtn.onclick=function(){useInLinkClipper(item)};
+      acts.appendChild(clipBtn);
+    }
+    var dl=mk('a','dl','Save');dl.href=item.url;dl.setAttribute('download','');
+    acts.appendChild(dl);
+    var del=mk('button','ghost danger iconbtn','🗑');del.title='Delete file';
+    del.onclick=async function(){
+      del.disabled=true;
+      try{
+        var res=await fetch('/api/storage/'+encodeURIComponent(item.name),{method:'DELETE'});
+        if(!res.ok)throw new Error('Delete failed');
+        await loadStorage();
+      }catch(err){$('st-msg').textContent=err.message;del.disabled=false}
+    };
+    acts.appendChild(del);
+    body.appendChild(acts);
+    card.appendChild(th);card.appendChild(body);
+    g.appendChild(card);
+  });
+}
+function openModal(item){
+  var mv=$('m-vid');
+  mv.src=item.preview_url;
+  mv.className=item.kind==='audio'?'audio':'';
+  $('m-title').textContent=item.title;
+  $('m-dl').href=item.url;
+  $('modal').hidden=false;
+  mv.play().catch(function(){});
+}
+function closeModal(){
+  var mv=$('m-vid');mv.pause();mv.removeAttribute('src');mv.load();
+  $('modal').hidden=true;
+}
+$('m-close').onclick=closeModal;
+$('modal').onclick=function(e){if(e.target===$('modal'))closeModal()};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+$('st-tabs').onclick=function(e){
+  var b=e.target.closest('.tab');if(!b)return;
+  stKind=b.dataset.kind;
+  document.querySelectorAll('#st-tabs .tab').forEach(function(t){t.classList.toggle('on',t===b)});
+  renderStorage();
+};
+$('st-q').oninput=renderStorage;
+$('st-sort').onchange=renderStorage;
+$('st-ref').onclick=loadStorage;
 
 /* ---------- video / audio ---------- */
 var v=$('v'),rs=$('rs'),re=$('re'),ts=$('ts'),te=$('te'),vsel=$('vsel'),vhead=$('vhead'),vprog=$('vprog'),vbar=vprog.firstElementChild,rv=$('rv');
@@ -392,7 +749,7 @@ dropzone($('idrop'),iload);
 
 /* ---------- link clipper (uses the ClipKit server) ---------- */
 var lv=$('lv'),lrs=$('lrs'),lre=$('lre'),lts=$('lts'),lte=$('lte'),lid=null,ldur=0,lpre=false;
-function lsay(t,err){var m=$('lmsg');m.textContent=t||'';m.style.color=err?'#d33':''}
+function lsay(t,err){var m=$('lmsg');m.textContent=t||'';m.style.color=err?'#fca5a5':''}
 async function lapi(path,body){
   var r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   var j={};try{j=await r.json()}catch(e){j={error:'Server error.'}}
@@ -402,7 +759,17 @@ async function lapi(path,body){
   var ok=false;
   try{var r=await fetch('/api/ping');var j=await r.json();ok=!!(j&&j.ok)}catch(e){}
   $('lnote').hidden=ok;$('anote').hidden=ok;$('lload').disabled=!ok;$('agen').disabled=!ok;
+  $('srv-dot').className='dot '+(ok?'ok':'err');
+  $('srv-text').textContent=ok?'Server online':'Server offline';
+  if(ok)loadStorage();
 })();
+function useInLinkClipper(item){
+  location.hash='#link';
+  lid=item.id;ldur=item.duration||0;$('ltitle').textContent=item.title;
+  $('ldl').hidden=true;lv.src='/media/'+lid;
+  lv.onloadedmetadata=function(){ldur=lv.duration||ldur;lrs.max=lre.max=ldur;lrs.value=0;lre.value=ldur;lsync()};
+  $('led').style.display='flex';lsay('Loaded from Storage. Choose your start and end.');
+}
 function lsync(){
   var s=+lrs.value,e=+lre.value,p=ldur?100/ldur:0;
   lts.value=fmt(s);lte.value=fmt(e);$('ltl').textContent=fmt(e-s);
@@ -419,6 +786,7 @@ $('lload').onclick=async function(){
     lid=j.id;ldur=j.duration;$('ltitle').textContent=j.title;lv.src='/media/'+lid;
     lv.onloadedmetadata=function(){ldur=lv.duration||ldur;lrs.max=lre.max=ldur;lrs.value=0;lre.value=ldur;lsync()};
     $('led').style.display='flex';lsay('Ready. Choose your start and end.');
+    loadStorage();
   }catch(e){lsay(e.message,true)}
   b.disabled=false;
 };
@@ -442,6 +810,7 @@ $('lclip').onclick=async function(){
   try{
     var j=await lapi('/api/clip',{id:lid,start:+lrs.value,end:+lre.value,mode:$('lmode').value});
     $('ldl').href=j.url;$('ldl').hidden=false;lsay('Clip ready ('+(j.size/1048576).toFixed(1)+' MB).');
+    loadStorage();
   }catch(e){lsay(e.message,true)}
   b.disabled=false;
 };
@@ -455,16 +824,16 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- auto clips (uses the ClipKit server) ---------- */
 var apoll=null;
-function asay(t,err){var m=$('amsg');m.textContent=t||'';m.style.color=err?'#d33':''}
-function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function asay(t,err){var m=$('amsg');m.textContent=t||'';m.style.color=err?'#fca5a5':''}
 function acard(c){
   var d=mk('div','cc'),vd=document.createElement('video');
   vd.controls=true;vd.preload='metadata';vd.playsInline=true;if(c.thumb)vd.poster=c.thumb;vd.src=c.url+'?inline=1';
   var b=mk('div','b');
   b.appendChild(mk('div','ct',c.title||('Clip '+c.n)));
-  var m=mk('div','cm',c.label+' · '+Math.round(c.end-c.start)+'s · '+(c.size/1048576).toFixed(1)+' MB ');
+  var m=mk('div','cm');
+  m.appendChild(mk('span','',c.label+' · '+Math.round(c.end-c.start)+'s · '+(c.size/1048576).toFixed(1)+' MB'));
   m.appendChild(mk('span','badge','score '+c.score));b.appendChild(m);
-  var a=mk('a','dl','Download');a.href=c.url;a.setAttribute('download','');a.style.textAlign='center';b.appendChild(a);
+  var a=mk('a','dl','Download');a.href=c.url;a.setAttribute('download','');b.appendChild(a);
   d.appendChild(vd);d.appendChild(b);return d;
 }
 $('agen').onclick=async function(){
@@ -488,6 +857,7 @@ $('agen').onclick=async function(){
             if(s.state==='done'){
               asay('Done—'+s.clips.length+' clips'+(s.method==='ai'?' (AI-picked highlights)':' (picked by audio energy)')+'. Preview, then download.');
               if(s.clips.length>1){$('azip').href='/api/auto/'+j.job+'/zip';$('azip').hidden=false}
+              loadStorage();
             }
             done();
           }
@@ -525,6 +895,8 @@ $('sstart').onclick=async function(){
 };
 $('sstop').onclick=function(){if(srec&&srec.state!=='inactive')srec.stop()};
 $('ssave').onclick=function(){if(sblob)saveBlob(sblob,'screen-clip.webm',ssay)};
+
+route();
 })();
 </script>
 </body>

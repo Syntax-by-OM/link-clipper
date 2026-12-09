@@ -464,6 +464,82 @@ def ping():
     return jsonify(ok=True, ai=bool(os.environ.get("ANTHROPIC_API_KEY")))
 
 
+def _storage_meta():
+    """Map stored file stems to friendly titles and durations from active caches."""
+    titles, durs, clip_titles = {}, {}, {}
+    with CACHE_LOCK:
+        for e in URL_CACHE.values():
+            titles[e["vid"]] = e["title"]
+            durs[e["vid"]] = e["dur"]
+    for jid, j in JOBS.items():
+        for c in j.get("clips", []):
+            stem = os.path.splitext(os.path.basename(c["url"]))[0]
+            clip_titles[stem] = c.get("title") or f"Clip {c.get('n', '')}"
+            durs[stem] = max(0.0, float(c.get("end", 0)) - float(c.get("start", 0)))
+    return titles, durs, clip_titles
+
+
+@app.get("/api/storage")
+def list_storage():
+    cleanup()
+    now = time.time()
+    titles, durs, clip_titles = _storage_meta()
+    items, total_bytes = [], 0
+    for name in sorted(os.listdir(DATA), key=lambda f: os.path.getmtime(os.path.join(DATA, f)), reverse=True):
+        p = os.path.join(DATA, name)
+        if not os.path.isfile(p):
+            continue
+        size = os.path.getsize(p)
+        total_bytes += size
+        if not re.match(r"^[0-9a-f_]+\.(mp4|mp3)$", name):
+            continue
+        stem, ext = os.path.splitext(name)
+        mtime = os.path.getmtime(p)
+        is_source = bool(ID_RE.match(stem))
+        kind = "audio" if ext == ".mp3" else ("video" if is_source else "clip")
+        title = titles.get(stem) if is_source else clip_titles.get(stem)
+        if not title:
+            title = "Source video" if is_source else ("Audio clip" if ext == ".mp3" else "Video clip")
+        thumb = f"/clips/{stem}.jpg" if os.path.exists(os.path.join(DATA, stem + ".jpg")) else ""
+        items.append(dict(
+            name=name,
+            id=stem if is_source else "",
+            kind=kind,
+            ext=ext.lstrip("."),
+            title=title,
+            size=size,
+            duration=durs.get(stem, 0.0),
+            mtime=int(mtime),
+            expires_in=max(0, int(KEEP_SECONDS - (now - mtime))),
+            url=f"/clips/{name}",
+            preview_url=f"/media/{stem}" if is_source else f"/clips/{name}?inline=1",
+            thumb=thumb,
+        ))
+    limit_bytes = int(os.environ.get("STORAGE_LIMIT_BYTES", 2 * 1024 * 1024 * 1024))
+    return jsonify(items=items, total_bytes=total_bytes, limit_bytes=limit_bytes, keep_seconds=KEEP_SECONDS)
+
+
+@app.delete("/api/storage/<name>")
+def delete_storage(name):
+    if not re.match(r"^[0-9a-f_]+\.(mp4|mp3)$", name):
+        abort(404)
+    p = os.path.join(DATA, name)
+    if not os.path.exists(p):
+        return jsonify(error="File not found."), 404
+    stem = os.path.splitext(name)[0]
+    for path in (p, os.path.join(DATA, stem + ".jpg")):
+        try:
+            if os.path.exists(path):
+                os.remove(path)
+        except OSError:
+            pass
+    if ID_RE.match(stem):
+        with CACHE_LOCK:
+            for u in [u for u, e in URL_CACHE.items() if e["vid"] == stem]:
+                URL_CACHE.pop(u, None)
+    return jsonify(ok=True)
+
+
 @app.post("/api/fetch")
 def fetch():
     cleanup()
